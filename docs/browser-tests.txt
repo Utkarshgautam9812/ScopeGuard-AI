@@ -1,0 +1,6 @@
+Evidence workflow passed
+Edited brief
+Clipboard payload verified (mocked browser clipboard)
+Brief and export passed
+Questions passed
+PASS: real browser workflow — sample, analysis, quote highlight, edit/copy, checklist, download, questions, baseline, conflicts, compare, reset, mobile and manual template.
