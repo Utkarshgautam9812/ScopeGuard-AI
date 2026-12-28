@@ -1,0 +1,2 @@
+PASS: production Next.js proxy -> FastAPI -> reviewed output, score=25.
+PASS: opted-in AI without key returns labelled rules fallback.

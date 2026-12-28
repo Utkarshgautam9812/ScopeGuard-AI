@@ -1,0 +1,4 @@
+PASS production Next.js -> FastAPI: analysis and clarification, score +15
+PASS production Next.js -> FastAPI: impact with page, budget and calendar-day deltas
+PASS production Next.js -> FastAPI: reliability conflicts
+PASS production Next.js -> FastAPI: no-key Gemini fallback

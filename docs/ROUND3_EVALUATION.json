@@ -1,0 +1,115 @@
+{
+  "cases": 20,
+  "whole_case_pass": 20,
+  "field_assertions": 27,
+  "field_correct": 27,
+  "field_accuracy": 1.0,
+  "conflict_precision": 1.0,
+  "conflict_recall": 1.0,
+  "conflict_tp": 6,
+  "conflict_fp": 0,
+  "conflict_fn": 0,
+  "mode": "rules; synthetic fixtures, no Gemini or real user claims",
+  "results": [
+    {
+      "id": "vague",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "fixed_budget",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "two_budgets",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "same_budget",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "scope_change",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "same_date",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "date_conflict",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "relative_date",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "positive_login",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "negated_login",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "synonym_contradiction",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "conditional",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "integration_dependency",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "content_owner",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "content_missing_owner",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "prompt_injection",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "not_required",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "alias_gap",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "written_budget",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "non_english",
+      "pass": true,
+      "errors": []
+    }
+  ]
+}

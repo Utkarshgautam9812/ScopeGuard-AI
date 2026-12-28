@@ -1,0 +1,8 @@
+# Round 3 demonstration (3–4 minutes)
+
+1. Open the public V2 deployment; choose Vague website and analyse with AI off. Show the ten weighted fields, quotes, gaps and score.
+2. **Interactive clarification:** open Clarify, choose Deadline, enter “Deadline: 30 December 2026.” Check the explicit client confirmation box (synthetic example). Apply. The score should gain the deadline weight if it was unresolved; original evidence and answer record are visible. Open Brief to view the refreshed draft and checklist. Try “Maybe next week” and show that the vague answer is rejected.
+3. **Scope impact:** analyse “Build a 5-page website. Budget: ₹20,000. Deadline: 30 December 2026.” Save baseline in Compare. Analyse a revision with 8 pages, INR 35,000 and 27 December 2026. Open Impact and calculate. Show page, budget and calendar-day changes, affected review fields, and explicit approval/rejection. Enter a team-supplied effort/timeline note; approve scope but reject budget. Commit and export JSON. Show that the rejected budget remains in the baseline.
+4. **Reliability:** analyse “Build a website. Add login. No authentication. No external integrations. Add Stripe payment gateway.” Open Reliability and show alias polarity and cross-field dependency warnings. Explain that this is conservative semantic checking, not a universal model of language.
+5. Run the backend tests and the synthetic evaluation. Present actual counts from docs/ROUND3_BACKEND_TESTS.txt and docs/ROUND3_EVALUATION.json. Show the initial alias-gap failure and the fix, rather than claiming production-level accuracy.
+6. End with session-only storage, AI opt-in and the limitations. No real participant approval or test-user results are implied by demo data.

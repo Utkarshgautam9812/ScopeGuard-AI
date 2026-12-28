@@ -1,0 +1,46 @@
+const {chromium}=require("playwright");
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:["--no-sandbox",...(process.env.CHROMIUM_PATH && process.env.CHROMIUM_PATH.includes("/tmp/chromium") ? ["--disable-gpu","--single-process"] : [])]});
+ const context=await browser.newContext({viewport:{width:1440,height:900},permissions:["clipboard-read","clipboard-write"],acceptDownloads:true});
+ const page=await context.newPage();
+ // Browser test verifies the application's clipboard payload deterministically.
+ // Native clipboard permission/support still needs a manual check on the deployed site.
+ await page.addInitScript(()=>{let value="";Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async t=>{value=t},readText:async()=>value}})});
+ const errors=[];page.on("pageerror",e=>errors.push(e.message));
+ const url=process.env.TEST_URL||"http://127.0.0.1:3000";
+ const dir=process.env.SCREENSHOT_DIR||"../docs/screenshots";fs.mkdirSync(dir,{recursive:true});
+ await page.goto(url,{waitUntil:"networkidle"});await page.getByRole("heading",{name:"Make every requirement clear."}).waitFor();
+ await page.screenshot({path:dir+"/01-workspace.png",fullPage:true});
+ await page.getByRole("button",{name:"Vague website",exact:true}).click();
+ await page.getByRole("button",{name:"Analyse request"}).click();
+ await page.getByRole("heading",{name:"Requirement findings"}).waitFor();
+ await page.getByRole("button",{name:/e-commerce website/}).first().click();
+ assert((await page.locator("mark").textContent()).includes("e-commerce website"));
+ await page.screenshot({path:dir+"/02-evidence.png",fullPage:true});
+ console.log("Evidence workflow passed"); await page.getByRole("tab",{name:"Brief",exact:true}).click();
+ await page.locator(".editor textarea").first().fill("Reviewed portfolio scope"); console.log("Edited brief");
+ await page.getByRole("button",{name:"Copy",exact:true}).click();
+ assert((await page.evaluate(()=>navigator.clipboard.readText())).includes("Reviewed portfolio scope")); console.log("Clipboard payload verified (mocked browser clipboard)");
+ await page.getByLabel("New deliverable").fill("Review homepage");await page.getByRole("button",{name:"Add",exact:true}).click();
+ await page.getByLabel("Mark deliverable 3 done").count().then(async n=>{if(n)await page.getByLabel("Mark deliverable 3 done").check();else await page.locator(".task input[type=checkbox]").last().check()});
+ const download=page.waitForEvent("download");await page.getByRole("button",{name:"Markdown"}).click();assert.equal((await download).suggestedFilename(),"scopeguard-brief.md");
+ await page.screenshot({path:dir+"/03-brief.png",fullPage:true}); console.log("Brief and export passed");
+ await page.getByRole("tab",{name:"Questions"}).click();await page.getByLabel("Question 1",{exact:true}).fill("What is the delivery date?");
+ await page.getByRole("button",{name:"Copy",exact:true}).click();assert((await page.evaluate(()=>navigator.clipboard.readText())).includes("What is the delivery date?"));
+ console.log("Questions passed"); await page.getByRole("tab",{name:"Compare"}).click();await page.getByText("I reviewed this extracted scope").click();await page.getByRole("button",{name:"Save approved baseline"}).click();
+ await page.getByRole("button",{name:"Conflicting request",exact:true}).click();await page.getByRole("button",{name:"Analyse request"}).click();await page.getByRole("heading",{name:"Requirement findings"}).waitFor();
+ assert((await page.getByText("Potential conflict",{exact:true}).count())>=2);
+ await page.getByRole("tab",{name:"Compare"}).click();assert((await page.locator(".diff").count())>0);
+ await page.screenshot({path:dir+"/04-scope-comparison.png",fullPage:true});
+ await page.getByRole("button",{name:"Clear workspace"}).click();await page.getByRole("heading",{name:"Your review starts here"}).waitFor();
+ await page.setViewportSize({width:390,height:844});await page.getByLabel("Load a sample request").selectOption("0");
+ await page.getByRole("button",{name:"Analyse request"}).click();await page.getByRole("heading",{name:"Requirement findings"}).waitFor();
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+ await page.screenshot({path:dir+"/05-mobile.png",fullPage:true});
+ await page.getByRole("button",{name:"Open manual review template"}).click();await page.getByText("Manual template only.",{exact:false}).waitFor();
+ assert.equal(errors.length,0,errors.join("\n"));
+ console.log("PASS: real browser workflow — sample, analysis, quote highlight, edit/copy, checklist, download, questions, baseline, conflicts, compare, reset, mobile and manual template.");
+ await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});
